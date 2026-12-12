@@ -325,7 +325,10 @@ def render_dashboard():
     for e in entries["mom_sleep"]:
         all_events.append({"time": e.get("start_time", ""), "icon": "😴", "text": f"Mom sleep: {e.get('duration_min',0):.0f} min · Quality: {e.get('quality','—')}"})
     for e in entries["feeds"]:
-        all_events.append({"time": e.get("time", ""), "icon": "🍼", "text": f"Feed: {e.get('feed_type','').replace('_',' ').title()} {f'· {e.get(\"duration_min\",0):.0f} min' if e.get('duration_min') else ''} {f'· {e.get(\"amount_ml\",0):.0f}ml' if e.get('amount_ml') else ''}"})
+        ft = e.get('feed_type','').replace('_',' ').title()
+        dur = f"· {e['duration_min']:.0f} min" if e.get('duration_min') else ""
+        amt = f"· {e['amount_ml']:.0f}ml" if e.get('amount_ml') else ""
+        all_events.append({"time": e.get("time", ""), "icon": "🍼", "text": f"Feed: {ft} {dur} {amt}".strip()})
     for e in entries["meals"]:
         mt = e.get("meal_type", "")
         if mt == "water":
